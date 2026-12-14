@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600" role="img" aria-labelledby="hero-placeholder-title">
+  <title id="hero-placeholder-title">KING Documentary Hero Portrait Placeholder</title>
+  <defs>
+    <radialGradient id="studioKey" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#222224" />
+      <stop offset="55%" stop-color="#111113" />
+      <stop offset="100%" stop-color="#080808" />
+    </radialGradient>
+    <linearGradient id="rimLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BFC1C5" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#BFC1C5" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#9E2028" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1600" fill="#080808" />
+  <rect width="1200" height="1600" fill="url(#studioKey)" />
+  <!-- Subtle architectural silhouette framing -->
+  <ellipse cx="600" cy="520" rx="185" ry="225" fill="#151515" stroke="url(#rimLight)" stroke-width="1.5" />
+  <path d="M260 1600 C270 1120 390 880 600 880 C810 880 930 1120 940 1600 Z" fill="#121213" stroke="url(#rimLight)" stroke-width="1.5" />
+  <!-- Restrained editorial hairline crosshairs -->
+  <line x1="600" y1="80" x2="600" y2="160" stroke="#BFC1C5" stroke-opacity="0.2" stroke-width="1" />
+  <line x1="600" y1="1440" x2="600" y2="1520" stroke="#BFC1C5" stroke-opacity="0.2" stroke-width="1" />
+  <line x1="80" y1="800" x2="140" y2="800" stroke="#BFC1C5" stroke-opacity="0.2" stroke-width="1" />
+  <line x1="1060" y1="800" x2="1120" y2="800" stroke="#BFC1C5" stroke-opacity="0.2" stroke-width="1" />
+  <circle cx="600" cy="800" r="360" fill="none" stroke="#BFC1C5" stroke-opacity="0.06" stroke-width="1" />
+</svg>
