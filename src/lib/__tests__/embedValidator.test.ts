@@ -15,7 +15,7 @@ describe('embedValidator', () => {
     const res = buildSpotifyEmbed('album', validId);
     expect(res.ok).toBe(true);
     if (res.ok && res.platform === 'spotify') {
-      expect(res.embedUrl).toBe(`https://open.spotify.com/embed/album/${validId}`);
+      expect(res.embedUrl).toBe(`https://open.spotify.com/embed/album/${validId}?theme=0`);
       expect(isAllowedEmbedHost(res.embedUrl)).toBe(true);
     }
   });

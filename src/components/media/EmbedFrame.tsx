@@ -40,17 +40,25 @@ export function EmbedFrame(props: EmbedFrameProps): ReactElement {
       );
     }
 
-    const heightClass = props.resourceType === 'track' ? 'h-[152px]' : 'h-[352px]';
+    const heightClass =
+      props.resourceType === 'track' || props.resourceType === 'artist'
+        ? 'h-[152px]'
+        : 'h-[352px]';
 
     return (
       <div className={cn('space-y-2', props.className)}>
-        <div className={cn('w-full overflow-hidden border border-[#BFC1C5]/15 bg-[#151515]', heightClass)}>
+        <div
+          className={cn(
+            'w-full overflow-hidden rounded-xl border border-[#BFC1C5]/15 bg-[#151515]',
+            heightClass,
+          )}
+        >
           <iframe
             title={props.title}
             src={validated.embedUrl}
             loading="lazy"
-            allow="encrypted-media"
-            className="h-full w-full border-0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            className="block h-full w-full border-0"
           />
         </div>
         <div className="flex justify-end">

@@ -63,7 +63,7 @@ export function buildSpotifyEmbed(
     return { ok: false, reason: 'Invalid Spotify ID format.' };
   }
 
-  const embedUrl = `https://open.spotify.com/embed/${resourceType}/${id}`;
+  const embedUrl = `https://open.spotify.com/embed/${resourceType}/${id}?theme=0`;
   const externalUrl = `https://open.spotify.com/${resourceType}/${id}`;
 
   if (!isAllowedEmbedHost(embedUrl)) {

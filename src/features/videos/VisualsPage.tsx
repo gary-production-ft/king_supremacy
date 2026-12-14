@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Container } from '@/components/layout/Container';
 import { EmbedFrame } from '@/components/media/EmbedFrame';
 import { PageTransition } from '@/components/motion/PageTransition';
+import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getMediaById, selectVerifiedVideos } from '@/data';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -33,7 +34,7 @@ export function VisualsPage(): ReactElement {
   const verifiedVideos = useMemo(() => selectVerifiedVideos(), []);
 
   usePageMeta({
-    title: 'Visuals & Films — KING Documentary',
+    title: 'Visuals & Films — KING — BEYOND THE CROWN',
     description: 'Verified music videos, live performances, interviews, and documentary reels.',
     path: '/visuals',
     jsonLd:
@@ -51,6 +52,15 @@ export function VisualsPage(): ReactElement {
           }
         : null,
   });
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: verifiedVideos.length };
+    for (const v of verifiedVideos) {
+      counts[v.category] = (counts[v.category] ?? 0) + 1;
+    }
+    return counts;
+  }, [verifiedVideos]);
+
   const filteredVideos = useMemo(() => {
     if (activeCategory === 'all') return verifiedVideos;
     return verifiedVideos.filter((v) => v.category === activeCategory);
@@ -68,11 +78,24 @@ export function VisualsPage(): ReactElement {
     <PageTransition>
       <section className="bg-[#080808] py-28 md:py-36">
         <Container>
-          <SectionHeading
-            eyebrow="Media Library"
-            title="Visuals & Films"
-            description="Official video references loaded strictly on demand via privacy-enhanced embeds. No unverified or rehosted media."
-          />
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Media Library"
+              title="Visuals & Films"
+              description="Official video references loaded strictly on demand via privacy-enhanced embeds. No unverified or rehosted media."
+            />
+            <a
+              href="https://www.youtube.com/channel/UCrtOnzd9dWH9lXTAB-64Hfg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0"
+            >
+              <Button variant="secondary">
+                <span>Official YouTube Channel</span>
+                <ExternalLink className="h-3.5 w-3.5 text-[#9E2028]" aria-hidden="true" />
+              </Button>
+            </a>
+          </div>
 
           {/* Category Filter */}
           <div
@@ -82,6 +105,7 @@ export function VisualsPage(): ReactElement {
           >
             {CATEGORY_TABS.map((tab) => {
               const selected = tab.value === activeCategory;
+              const count = categoryCounts[tab.value] ?? 0;
               return (
                 <button
                   key={tab.value}
@@ -98,18 +122,18 @@ export function VisualsPage(): ReactElement {
                       : 'border-[#BFC1C5]/15 bg-transparent text-[#BFC1C5] hover:border-[#BFC1C5]/40 hover:text-[#F2F0EC]',
                   )}
                 >
-                  {tab.label}
+                  {tab.label} ({count})
                 </button>
               );
             })}
           </div>
 
           {filteredVideos.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
               {filteredVideos.map((video) => (
                 <article
                   key={video.id}
-                  className="space-y-4 border border-[#BFC1C5]/15 bg-[#151515] p-5"
+                  className="flex flex-col justify-between space-y-4 border border-[#BFC1C5]/15 bg-[#151515] p-5"
                 >
                   <EmbedFrame
                     platform="youtube"
@@ -117,7 +141,7 @@ export function VisualsPage(): ReactElement {
                     title={video.title}
                     thumbnail={getMediaById(video.thumbnailMediaId)}
                   />
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#BFC1C5]/12 pt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#BFC1C5]/75">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#BFC1C5]/12 pt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#BFC1C5]">
                     <span>{video.category.replace(/-/g, ' ')}</span>
                     <div className="flex items-center gap-4">
                       {video.releaseDate ? <span>{video.releaseDate}</span> : null}
@@ -139,12 +163,22 @@ export function VisualsPage(): ReactElement {
             <div className="mt-12 border border-[#BFC1C5]/15 bg-[#151515] p-10 text-center">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#F2F0EC]">
                 <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#9E2028] align-middle" />
-                Visual Archive In Research
+                Category In Research
               </p>
               <p className="mx-auto mt-3 max-w-md text-sm text-[#BFC1C5]">
-                No verified video entries are published in this category yet. Approved YouTube IDs
-                and primary-source URLs will appear once verified.
+                No verified video entries are published in this category yet. View all verified
+                official music videos or visit KING&apos;s official YouTube channel.
               </p>
+              <div className="mt-6">
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    handleCategoryChange('all');
+                  }}
+                >
+                  Show All Visuals ({verifiedVideos.length})
+                </Button>
+              </div>
             </div>
           )}
         </Container>
