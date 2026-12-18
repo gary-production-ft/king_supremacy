@@ -9,7 +9,6 @@ const LazyCrown3DScene = lazy(() => import('@/features/home/Crown3DScene'));
 
 function canUse3DCrown(): boolean {
   if (typeof window === 'undefined') return false;
-  // Mobile / coarse pointer or low-power device fallback
   if (window.matchMedia('(max-width: 767px)').matches) return false;
   if (typeof navigator !== 'undefined' && navigator.hardwareConcurrency <= 2) return false;
 
@@ -22,8 +21,8 @@ function canUse3DCrown(): boolean {
 }
 
 /**
- * Lazy-loaded signature 3D crown slot with IntersectionObserver, tab-visibility pause,
- * reduced-motion / mobile / low-power / no-WebGL fallbacks, and ErrorBoundary.
+ * Lazy-loaded signature 3D crown stage blended into the hero background
+ * with a subtle frosted-glass circular surface and WebGL/mobile/reduced-motion fallbacks.
  */
 export function CrownStageSlot(): ReactElement | null {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -72,16 +71,12 @@ export function CrownStageSlot(): ReactElement | null {
   if (!crownMedia) return null;
 
   const staticFallback = (
-    <div className="relative flex h-full w-full items-center justify-center p-6">
+    <div className="flex h-full w-full items-center justify-center p-8 opacity-85">
       <MediaFrame
         media={crownMedia}
         className="h-full w-full bg-transparent"
         imgClassName="object-contain"
-        showPlaceholderBadge={false}
       />
-      <span className="pointer-events-none absolute bottom-3 left-3 right-3 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#BFC1C5]">
-        Crown Emblem · Static
-      </span>
     </div>
   );
 
@@ -92,7 +87,11 @@ export function CrownStageSlot(): ReactElement | null {
       ref={containerRef}
       role="region"
       aria-label="Signature Crown Stage"
-      className="relative mx-auto flex aspect-square w-full max-w-[16rem] items-center justify-center border border-[#BFC1C5]/15 bg-[#151515]/55 sm:max-w-[18rem]"
+      className="relative mx-auto flex aspect-square w-full max-w-[14rem] items-center justify-center overflow-hidden rounded-full border border-[#F2F0EC]/10 bg-[#151515]/25 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(242,240,236,0.12)] sm:max-w-[16rem]"
+      style={{
+        maskImage: 'radial-gradient(circle, black 62%, transparent 100%)',
+        WebkitMaskImage: 'radial-gradient(circle, black 62%, transparent 100%)',
+      }}
     >
       {shouldRender3D ? (
         <WebGLErrorBoundary fallback={staticFallback}>
@@ -100,9 +99,6 @@ export function CrownStageSlot(): ReactElement | null {
             <div className="h-full w-full">
               <LazyCrown3DScene isActive={isVisible && isTabVisible} />
             </div>
-            <span className="pointer-events-none absolute bottom-2 left-2 right-2 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-[#BFC1C5]">
-              Procedural Stand-In · R3F
-            </span>
           </Suspense>
         </WebGLErrorBoundary>
       ) : (

@@ -14,19 +14,17 @@ interface MediaFrameProps {
 /**
  * Rights-aware, WebP/AVIF-ready media renderer.
  * Applies a subtle desaturation editorial grade on photography (never on official album artwork).
+ * Rights & attribution metadata are surfaced on /credits and enforced by verify:launch.
  */
 export function MediaFrame({
   media,
   className,
   imgClassName,
   priority = false,
-  showPlaceholderBadge = true,
 }: MediaFrameProps): ReactElement {
   const manifestEntry = assetManifest.find((entry) => entry.id === media.id);
   const focalPoint = manifestEntry?.focalPoint ?? '50% 50%';
   const isArtwork = manifestEntry?.isArtwork ?? false;
-  const isPendingOrPlaceholder =
-    media.rights === 'placeholder' || media.rights === 'pending-approval';
 
   return (
     <figure className={cn('relative overflow-hidden bg-[#080808]', className)}>
@@ -48,11 +46,6 @@ export function MediaFrame({
           )}
         />
       </picture>
-      {showPlaceholderBadge && isPendingOrPlaceholder ? (
-        <figcaption className="pointer-events-none absolute bottom-3 left-3 z-[25] border border-[#BFC1C5]/25 bg-[#080808]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#BFC1C5]">
-          {media.caption ?? 'DEV REFERENCE — PENDING APPROVAL'}
-        </figcaption>
-      ) : null}
     </figure>
   );
 }

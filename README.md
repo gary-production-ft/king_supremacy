@@ -22,6 +22,10 @@ A dark, restrained, source-backed interactive documentary exploring the career a
 
 [Overview](#overview) · [Architecture](#architecture) · [Key Flows](#key-flows) · [Design System](#design-system) · [Getting Started](#getting-started) · [Deployment](#deployment)
 
+<br />
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgary-production-ft%2Fking_supremacy)
+
 </div>
 
 > **Concept Project Notice:** This is a concept project and is **not** an officially endorsed KING website. Artist management approval and licensed visual assets are required before presenting this as an official platform or deploying publicly. *Screenshots coming after asset approval.*
@@ -51,11 +55,11 @@ A dark, restrained, source-backed interactive documentary exploring the career a
 
 ### Highlights
 
-- **10-Section Cinematic Homepage:** Opens with a masked hero reveal, followed by *The Beginning*, *The Independent Beginning*, *MTV Hustle*, *Artistic Evolution*, *Interactive Career Timeline* preview, *Complete Discography* preview, *Music & Video Archive* preview, *Collaborations*, and *Legacy & Closing*.
+- **10-Section Cinematic Homepage:** Opens with a full-screen live concert video hero, 3D refractive optical-glass `KING` wordmark (`MeshTransmissionMaterial`), and a custom procedural 3D chrome crown (`Crown3D`), followed by *The Beginning*, *The Independent Beginning*, *MTV Hustle*, *Artistic Evolution*, *Interactive Career Timeline* preview, *Complete Discography* preview, *Music & Video Archive* preview, *Collaborations*, and *Legacy & Closing*.
 - **Pinned Horizontal Documentary Timeline (`/journey`):** GSAP `ScrollTrigger` horizontal scroll on desktop (`>= 1024px`) with `#slug` hash deep links, transitioning to a vertical editorial layout on mobile/tablet and `prefers-reduced-motion`.
 - **Discography Archive (`/discography`, `/album/:slug`, `/track/:slug`):** Diacritics-safe debounced search across album and track titles, URL-synced year/format filters, an interactive CSS-rotated vinyl deck, and canonical release records.
 - **Validated Media Embeds (`/visuals`):** Strict `EmbedFrame` builder accepting only `open.spotify.com` and `www.youtube-nocookie.com` with ID regex validation and click-to-load YouTube facades.
-- **Single Signature 3D Scene:** Lazy-loaded React Three Fiber + Drei procedural architectural silver crown (`Crown3DScene`) with `IntersectionObserver`, tab-visibility pause, geometry/material disposal, and static/WebGL fallbacks.
+- **Unified Signature 3D Hero Stage:** Single lazy-loaded React Three Fiber + Drei `<Canvas>` (`HeroWebGLStage`) combining the custom procedural 3D chrome crown (`Crown3D`) and beveled 3D refractive glass `KING` typography (`GlassKing3D`), synchronized with `THREE.VideoTexture` / poster fallback, `IntersectionObserver`, tab-visibility pause, GPU disposal, and SVG/static fallbacks.
 - **Build & Launch Gates:** `verify:data` enforces source citations on every verified entity; `verify:launch` blocks production release while any `pending-approval`, `placeholder`, or `unverified` item remains.
 
 ---
@@ -304,24 +308,23 @@ sequenceDiagram
   end
 ```
 
-### c) 3D Crown Lifecycle
+### c) Unified 3D Hero Stage Lifecycle
 
-The hero crown stage checks device capability and reduced-motion preferences before dynamically importing `Crown3DScene`, pausing rendering when offscreen or hidden, and disposing Three.js memory on unmount.
+The hero stage checks device capability and reduced-motion preferences before dynamically importing `HeroWebGLStage`, binding the live concert `<video>` (`VideoTexture`) or poster fallback for real-time glass refraction, pausing rendering when offscreen or hidden, and disposing Three.js memory on unmount.
 
 ```mermaid
 flowchart TD
-  Slot["CrownStageSlot Mounts"] --> CapCheck{"Reduced motion, mobile, low-CPU, or no WebGL?"}
-  CapCheck -->|Yes| StaticImg["Render Static Crown Placeholder"]
-  CapCheck -->|No| Observer["IntersectionObserver"]
-  Observer -->|In View| LazyImport["Lazy Import Crown3DScene + R3F"]
-  LazyImport -->|Runtime Error| ErrBound["WebGLErrorBoundary -> Static Fallback"]
-  LazyImport -->|Success| Animate["GSAP Intro + Demand/Active Frameloop"]
-  Animate -->|Offscreen or Tab Hidden| Pause["frameloop='demand' (Paused)"]
-  Animate -->|Unmount| Dispose["Dispose Geometries & Materials"]
+  Hero["HeroSection Mounts"] --> CapCheck{"Reduced motion, low-CPU, or no WebGL?"}
+  CapCheck -->|Yes| StaticImg["Render SVG Optical Glass + Crown Fallback"]
+  CapCheck -->|No| LazyImport["Lazy Import HeroWebGLStage (R3F)"]
+  LazyImport -->|Runtime Error| ErrBound["WebGLErrorBoundary -> Fallback"]
+  LazyImport -->|Success| Animate["GSAP Entrance + Live VideoTexture Refraction"]
+  Animate -->|Offscreen or Tab Hidden| Pause["frameloop='demand' + Video Paused"]
+  Animate -->|Unmount| Dispose["Dispose Geometries, Materials & Textures"]
 
   classDef ui fill:#151515,stroke:#BFC1C5,color:#F2F0EC;
   classDef warn fill:#1f1a1b,stroke:#9E2028,color:#F2F0EC;
-  class Slot,CapCheck,StaticImg,Observer,LazyImport,Animate,Pause,Dispose ui;
+  class Hero,CapCheck,StaticImg,LazyImport,Animate,Pause,Dispose ui;
   class ErrBound warn;
 ```
 
@@ -517,11 +520,14 @@ npm run test:e2e
 
 ## Deployment
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgary-production-ft%2Fking_supremacy)
+
 Deployment configuration is defined in [vercel.json](vercel.json):
 
-- **SPA Rewrites:** Routes all paths (`/(.*)`) to `/index.html`.
-- **Caching:** Immutable `Cache-Control: public, max-age=31536000, immutable` for hashed `/assets/*` bundles.
-- **Security Headers:** Strict `Content-Security-Policy` (`'self'`, `fonts.googleapis.com`, `fonts.gstatic.com`, `open.spotify.com`, `www.youtube-nocookie.com`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `X-Frame-Options: DENY`.
+- **Framework & Output:** Vite (`npm run build` -> `dist/`).
+- **SPA Rewrites:** Routes application paths to `/index.html` while preserving `/assets/*`, `/videos/*`, `favicon.svg`, `robots.txt`, and `sitemap.xml`.
+- **Caching:** Immutable `Cache-Control: public, max-age=31536000, immutable` for hashed `/assets/*` bundles and `max-age=86400` for `/videos/*`.
+- **Security Headers:** Strict `Content-Security-Policy` (`'self'`, `media-src 'self' blob: data:`, `fonts.googleapis.com`, `fonts.gstatic.com`, `open.spotify.com`, `www.youtube-nocookie.com`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `X-Frame-Options: DENY`.
 - **Environment Variables:** `VITE_SITE_URL` (optional; sets the base origin for canonical URLs and Open Graph tags).
 
 ---
