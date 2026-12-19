@@ -6,23 +6,31 @@
   <img src="docs/readme/banner.svg" alt="KING — BEYOND THE CROWN" width="100%" />
 </picture>
 
+<br />
+
 ### *An artist. A journey. An evolution.*
 
 A dark, restrained, source-backed interactive documentary exploring the career and sonic evolution of **KING (Arpan Kumar Chandel)**.
 
-![React](https://img.shields.io/badge/React-19-080808?style=flat-square&logo=react&logoColor=BFC1C5)
-![Vite](https://img.shields.io/badge/Vite-7-080808?style=flat-square&logo=vite&logoColor=BFC1C5)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7_Strict-080808?style=flat-square&logo=typescript&logoColor=BFC1C5)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-080808?style=flat-square&logo=tailwindcss&logoColor=BFC1C5)
-![Three.js](https://img.shields.io/badge/Three.js-R3F-080808?style=flat-square&logo=threedotjs&logoColor=BFC1C5)
-![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-080808?style=flat-square)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-080808?style=flat-square)
-![Vercel](https://img.shields.io/badge/Vercel-Ready-080808?style=flat-square&logo=vercel&logoColor=BFC1C5)
-![License](https://img.shields.io/badge/License-TBD-9E2028?style=flat-square)
+<p>
+  <img src="https://img.shields.io/badge/React-19-080808?style=for-the-badge&logo=react&logoColor=F2F0EC" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-7-080808?style=for-the-badge&logo=vite&logoColor=F2F0EC" alt="Vite 7" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-080808?style=for-the-badge&logo=typescript&logoColor=F2F0EC" alt="TypeScript 5.7" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-080808?style=for-the-badge&logo=tailwindcss&logoColor=F2F0EC" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Three.js-R3F-080808?style=for-the-badge&logo=threedotjs&logoColor=F2F0EC" alt="Three.js R3F" />
+  <img src="https://img.shields.io/badge/GSAP-ScrollTrigger-080808?style=for-the-badge" alt="GSAP ScrollTrigger" />
+  <img src="https://img.shields.io/badge/Vercel-Ready-9E2028?style=for-the-badge&logo=vercel&logoColor=F2F0EC" alt="Vercel Ready" />
+</p>
 
-[Overview](#overview) · [Architecture](#architecture) · [Key Flows](#key-flows) · [Design System](#design-system) · [Getting Started](#getting-started) · [Deployment](#deployment)
-
-<br />
+<p>
+  <a href="#overview">Overview</a> &nbsp;·&nbsp;
+  <a href="#interactive-route-explorer">Routes</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#key-flows">Key Flows</a> &nbsp;·&nbsp;
+  <a href="#design-system">Design System</a> &nbsp;·&nbsp;
+  <a href="#getting-started">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#deployment">Deploy</a>
+</p>
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgary-production-ft%2Fking_supremacy)
 
@@ -55,12 +63,47 @@ A dark, restrained, source-backed interactive documentary exploring the career a
 
 ### Highlights
 
-- **10-Section Cinematic Homepage:** Opens with a full-screen live concert video hero, 3D refractive optical-glass `KING` wordmark (`MeshTransmissionMaterial`), and a custom procedural 3D chrome crown (`Crown3D`), followed by *The Beginning*, *The Independent Beginning*, *MTV Hustle*, *Artistic Evolution*, *Interactive Career Timeline* preview, *Complete Discography* preview, *Music & Video Archive* preview, *Collaborations*, and *Legacy & Closing*.
+- **10-Section Cinematic Homepage:** Opens with a full-screen live concert video hero and 3D refractive optical-glass `KING` wordmark (`MeshTransmissionMaterial`), followed by *The Beginning*, *The Independent Beginning*, *MTV Hustle*, *Artistic Evolution*, *Interactive Career Timeline* preview, *Complete Discography* preview, *Music & Video Archive* preview, *Collaborations*, and *Legacy & Closing*.
 - **Pinned Horizontal Documentary Timeline (`/journey`):** GSAP `ScrollTrigger` horizontal scroll on desktop (`>= 1024px`) with `#slug` hash deep links, transitioning to a vertical editorial layout on mobile/tablet and `prefers-reduced-motion`.
 - **Discography Archive (`/discography`, `/album/:slug`, `/track/:slug`):** Diacritics-safe debounced search across album and track titles, URL-synced year/format filters, an interactive CSS-rotated vinyl deck, and canonical release records.
 - **Validated Media Embeds (`/visuals`):** Strict `EmbedFrame` builder accepting only `open.spotify.com` and `www.youtube-nocookie.com` with ID regex validation and click-to-load YouTube facades.
-- **Unified Signature 3D Hero Stage:** Single lazy-loaded React Three Fiber + Drei `<Canvas>` (`HeroWebGLStage`) combining the custom procedural 3D chrome crown (`Crown3D`) and beveled 3D refractive glass `KING` typography (`GlassKing3D`), synchronized with `THREE.VideoTexture` / poster fallback, `IntersectionObserver`, tab-visibility pause, GPU disposal, and SVG/static fallbacks.
+- **Unified WebGL Hero Stage:** Single lazy-loaded React Three Fiber + Drei `<Canvas>` (`HeroWebGLStage`) rendering the beveled 3D refractive glass `KING` typography (`GlassKing3D`), synchronized with `THREE.VideoTexture` / poster fallback, `IntersectionObserver`, tab-visibility pause, GPU disposal, and SVG/static fallbacks.
 - **Build & Launch Gates:** `verify:data` enforces source citations on every verified entity; `verify:launch` blocks production release while any `pending-approval`, `placeholder`, or `unverified` item remains.
+
+---
+
+## Interactive Route Explorer
+
+<details>
+<summary><b>01 /</b> <code>/</code> — Cinematic Documentary Opening & 10-Chapter Narrative</summary>
+
+- Full-screen hero with `HeroVideoBackground`, refractive 3D glass `KING` wordmark (`HeroWebGLStage`), and dual CTAs (`Explore the journey`, `Enter the discography`).
+- Scroll-driven narrative sections spanning early independent hustle through *Champagne Talk*, *New Life*, and *Monopoly Moves*.
+
+</details>
+
+<details>
+<summary><b>02 /</b> <code>/journey</code> — Pinned Horizontal Career Timeline</summary>
+
+- Desktop GSAP `ScrollTrigger` horizontal chapter progression with `#slug` hash deep-linking.
+- Automatic vertical editorial fallback on mobile/tablet and `prefers-reduced-motion`.
+
+</details>
+
+<details>
+<summary><b>03 /</b> <code>/discography</code> · <code>/album/:slug</code> · <code>/track/:slug</code> — Music Archive & Vinyl Deck</summary>
+
+- Debounced, NFD-diacritics-normalized search + URL-synced `?year=` and `?format=` filters.
+- Interactive `VinylPlayer` + verified tracklists and Spotify embeds.
+
+</details>
+
+<details>
+<summary><b>04 /</b> <code>/visuals</code> · <code>/collaborations</code> · <code>/legacy</code> · <code>/credits</code> — Media, Collabs & Attribution</summary>
+
+- Click-to-load YouTube facades (`EmbedFrame`), cross-border collaboration records, closing legacy chapter, and full runtime citation ledger on `/credits`.
+
+</details>
 
 ---
 
@@ -75,7 +118,7 @@ A dark, restrained, source-backed interactive documentary exploring the career a
 | State | Zustand 5 | Minimal global UI state (scroll header state, mobile drawer, active chapter) |
 | UI Motion | Framer Motion 12 | Mount, route (`PageTransition`), and hero reveal transitions with `MotionConfig` |
 | Scroll Motion | GSAP + ScrollTrigger | Scroll-pinned horizontal `/journey` timeline and `ParallaxImage` scrubbing |
-| 3D Stage | Three.js + React Three Fiber + Drei | Single hero 3D silver crown sequence in an isolated async chunk |
+| 3D Stage | Three.js + React Three Fiber + Drei | Hero refractive optical-glass `KING` wordmark in an isolated async chunk |
 | Icons | Lucide React | Minimal UI icons (menu, close, play/pause, external link, arrows) |
 | QA & Tests | Vitest + Playwright + axe-core | Unit tests for validators/filters, E2E routing tests, and WCAG 2.2 AA scans |
 
@@ -95,7 +138,7 @@ flowchart LR
   Router --> Features["Feature Pages"]
   Features --> DS["Design System & Motion"]
   Features --> Data["Typed Data Layer (src/data)"]
-  Features --> Crown["Async 3D Chunk (R3F + Three.js)"]
+  Features --> Glass["Async 3D Chunk (R3F + Three.js)"]
   Features --> Embed["Validated EmbedFrame"]
   Embed --> Spotify["open.spotify.com"]
   Embed --> YouTube["www.youtube-nocookie.com"]
@@ -104,7 +147,7 @@ flowchart LR
   classDef data fill:#1f1a1b,stroke:#9E2028,color:#F2F0EC;
   classDef ext fill:#262626,stroke:#777777,color:#F2F0EC;
 
-  class App,Router,Features,DS,Crown,Embed ui;
+  class App,Router,Features,DS,Glass,Embed ui;
   class Data data;
   class User,CDN,Spotify,YouTube ext;
 ```
@@ -315,7 +358,7 @@ The hero stage checks device capability and reduced-motion preferences before dy
 ```mermaid
 flowchart TD
   Hero["HeroSection Mounts"] --> CapCheck{"Reduced motion, low-CPU, or no WebGL?"}
-  CapCheck -->|Yes| StaticImg["Render SVG Optical Glass + Crown Fallback"]
+  CapCheck -->|Yes| StaticImg["Render SVG Optical Glass Fallback"]
   CapCheck -->|No| LazyImport["Lazy Import HeroWebGLStage (R3F)"]
   LazyImport -->|Runtime Error| ErrBound["WebGLErrorBoundary -> Fallback"]
   LazyImport -->|Success| Animate["GSAP Entrance + Live VideoTexture Refraction"]
@@ -422,7 +465,7 @@ flowchart LR
 | --- | --- | --- |
 | Obsidian | `#080808` | Primary canvas background and vignette |
 | Charcoal | `#151515` | Elevated card, table, and player surfaces |
-| Metallic Silver | `#BFC1C5` | Secondary copy, metadata, borders, and 3D crown PBR |
+| Metallic Silver | `#BFC1C5` | Secondary copy, metadata, borders, and glass highlights |
 | Warm Ivory | `#F2F0EC` | Primary display headings, body copy, and focus rings |
 | Blood Crimson | `#9E2028` | Selective accents (indicator dots, active borders, scroll progress) |
 | Muted Grey | `#777777` | Tokenized neutral border/divider support |
@@ -538,6 +581,17 @@ Deployment configuration is defined in [vercel.json](vercel.json):
 - [ ] **Planned:** Replace all `pending-approval` PDF reference images with licensed/approved assets (`docs/CONTENT_GAPS.md`).
 - [ ] **Planned:** Verify and populate Chapter 09 (`2025`), `KODAK` (`2024`), YouTube video IDs (`src/data/videos.ts`), and album-level Spotify IDs.
 - [ ] **Planned:** Run Lighthouse CLI audits, add GitHub Actions CI workflow, obtain management sign-off, and deploy to Vercel production.
+
+---
+
+### Documentation & Planning Index
+
+| Document | Purpose |
+| --- | --- |
+| [docs/REDESIGN_PLAN.md](docs/REDESIGN_PLAN.md) | Stage 0 audit & plan for the minimal, image-led redesign |
+| [docs/REDESIGN_ASSUMPTIONS.md](docs/REDESIGN_ASSUMPTIONS.md) | Explicit typography, spacing, and motion assumptions |
+| [docs/CONTENT_GAPS.md](docs/CONTENT_GAPS.md) | Pending asset approvals and unverified entity ledger |
+| [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md) | Production launch gate criteria (`npm run verify:launch`) |
 
 ---
 

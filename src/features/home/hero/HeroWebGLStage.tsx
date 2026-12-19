@@ -2,12 +2,10 @@ import { Canvas, useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import { useEffect, useMemo, useState, type ReactElement, type RefObject } from 'react';
 import * as THREE from 'three';
-import { Crown3D } from '@/features/home/hero/Crown3D';
 import { GlassKing3D } from '@/features/home/hero/GlassKingTitle';
 import { HeroLighting } from '@/features/home/hero/HeroLighting';
 import {
   HERO_ANIMATION_CONFIG,
-  HERO_CROWN_CONFIG,
   HERO_RESPONSIVE_CONFIG,
   HERO_VIDEO_CONFIG,
 } from '@/features/home/hero/heroConfig';
@@ -128,9 +126,7 @@ export function HeroWebGLStage({
 
   const refractionTexture = videoTexture ?? posterTexture;
 
-  const crownY = HERO_CROWN_CONFIG.positionY[tier];
-  const crownScale = HERO_CROWN_CONFIG.scale[tier];
-  const titleY = tier === 'mobile' ? -0.1 : -0.16;
+  const titleY = tier === 'mobile' ? 0.14 : 0.1;
   const titleScale = tier === 'mobile' ? 0.68 : tier === 'tablet' ? 0.88 : 1.06;
   const maxDpr =
     tier === 'mobile'
@@ -149,16 +145,10 @@ export function HeroWebGLStage({
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.08,
       }}
-      aria-label="3D Chrome Crown and Refractive Glass KING Identity"
+      aria-label="Refractive Glass KING Identity"
     >
       <CameraRig tier={tier} />
       <HeroLighting isActive={isActive} />
-      <Crown3D
-        isActive={isActive}
-        pointerRef={pointerRef}
-        positionY={crownY}
-        targetScale={crownScale}
-      />
       <GlassKing3D
         isActive={isActive}
         pointerRef={pointerRef}

@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { Container } from '@/components/layout/Container';
-import { MediaFrame } from '@/components/media/MediaFrame';
 import { Loader } from '@/components/ui/Loader';
 import { WebGLErrorBoundary } from '@/components/ui/WebGLErrorBoundary';
-import { getMediaById } from '@/data';
 import { GlassKingFallback } from '@/features/home/hero/GlassKingTitle';
 import { HeroActions } from '@/features/home/hero/HeroActions';
 import { HeroVideoBackground } from '@/features/home/hero/HeroVideoBackground';
@@ -36,8 +34,6 @@ export function HeroSection(): ReactElement {
   );
   const [supportsWebGL] = useState(() => canUseWebGL());
   const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
-
-  const crownFallbackMedia = getMediaById('media-crown-slot-placeholder');
 
   // Pause 3D & video when hero scrolls out of view
   useEffect(() => {
@@ -101,15 +97,6 @@ export function HeroSection(): ReactElement {
 
   const fallbackIdentity = (
     <div className="relative z-[15] flex w-full flex-col items-center justify-center px-4">
-      {crownFallbackMedia ? (
-        <div className="mb-2 h-24 w-24 opacity-85 sm:h-28 sm:w-28">
-          <MediaFrame
-            media={crownFallbackMedia}
-            className="h-full w-full bg-transparent"
-            imgClassName="object-contain"
-          />
-        </div>
-      ) : null}
       <GlassKingFallback />
     </div>
   );
